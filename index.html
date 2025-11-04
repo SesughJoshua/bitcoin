@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>From Bitcoin to Billions — The Birth Story of Cryptocurrency</title>
+    <meta name="description" content="The fascinating origin of Bitcoin, Satoshi Nakamoto’s vision, and how the first blockchain transformed money forever." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-1: radial-gradient(1200px 800px at 10% 10%, #1a1a40 0%, #0a0a1a 60%),
+                 linear-gradient(135deg, #130f40 0%, #000000 100%);
+        --neon-cyan: #00e5ff;
+        --neon-pink: #ff2bd1;
+        --neon-lime: #b6ff00;
+        --neon-violet: #9a5cff;
+        --text-primary: #e8ecff;
+        --text-dim: #b7c0ff;
+        --muted: #29304d;
+        --card: rgba(255, 255, 255, 0.06);
+        --glass: rgba(255, 255, 255, 0.08);
+        --shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        color: var(--text-primary);
+        font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: var(--bg-1);
+        background-attachment: fixed;
+        overflow: hidden;
+      }
+
+      .gradient-a::before,
+      .gradient-b::before,
+      .gradient-c::before,
+      .gradient-d::before {
+        content: "";
+        position: fixed;
+        inset: -20vh -20vw;
+        z-index: -1;
+        filter: blur(80px) saturate(140%);
+        opacity: 0.25;
+        pointer-events: none;
+      }
+      .gradient-a::before { background: radial-gradient(50% 50% at 20% 20%, #1a1a40 0%, transparent 60%), conic-gradient(from 0deg at 50% 50%, #00e5ff33, #ff2bd133, #b6ff0033, #9a5cff33, #00e5ff33); }
+      .gradient-b::before { background: radial-gradient(40% 40% at 80% 30%, #1a1a40 0%, transparent 60%), conic-gradient(from 90deg at 50% 50%, #ff2bd133, #9a5cff33, #00e5ff33, #b6ff0033, #ff2bd133); }
+      .gradient-c::before { background: radial-gradient(35% 35% at 30% 80%, #1a1a40 0%, transparent 60%), conic-gradient(from 180deg at 50% 50%, #b6ff0033, #00e5ff33, #ff2bd133, #9a5cff33, #b6ff0033); }
+      .gradient-d::before { background: radial-gradient(45% 45% at 70% 70%, #1a1a40 0%, transparent 60%), conic-gradient(from 270deg at 50% 50%, #9a5cff33, #b6ff0033, #ff2bd133, #00e5ff33, #9a5cff33); }
+
+      .deck {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        display: grid;
+        grid-template-rows: 1fr auto;
+      }
+
+      .slides {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: clamp(20px, 5vw, 64px);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: clamp(16px, 2vmin, 28px);
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        margin: auto;
+        width: min(1100px, 92vw);
+        height: min(720px, 84vh);
+        transform: translateX(120%);
+        opacity: 0;
+        transition: transform 520ms cubic-bezier(.2,.8,.2,1), opacity 520ms ease;
+      }
+      .slide.active { transform: translateX(0); opacity: 1; }
+      .slide.prev { transform: translateX(-120%); opacity: 0; }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .kicker {
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 14px #00e5ff55;
+      }
+      h1, h2 { margin: 0; }
+      h1.title {
+        font-size: clamp(28px, 4.8vw, 56px);
+        line-height: 1.05;
+        font-weight: 800;
+        background: linear-gradient(92deg, var(--neon-cyan), var(--neon-pink), var(--neon-lime));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 4px 16px rgba(0, 229, 255, 0.18));
+      }
+      .subtitle {
+        color: var(--text-dim);
+        font-size: clamp(14px, 2.4vw, 20px);
+        max-width: 70ch;
+      }
+      .content {
+        overflow: auto;
+        padding-right: 4px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: clamp(14px, 2.6vmin, 22px);
+        box-shadow: var(--shadow);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: clamp(12px, 2vmin, 20px);
+      }
+      .col-6 { grid-column: span 6; }
+      .col-12 { grid-column: span 12; }
+
+      ul { margin: 0; padding-left: 1.1rem; }
+      li { margin: 0.4rem 0; color: var(--text-dim); }
+      .big { font-size: clamp(16px, 2.2vw, 22px); }
+      .mega { font-size: clamp(18px, 2.6vw, 26px); }
+      .center { text-align: center; }
+      .muted { color: var(--text-dim); }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px clamp(16px, 3vw, 28px);
+        gap: 12px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn {
+        appearance: none;
+        border: 0;
+        background: linear-gradient(135deg, #101225, #070915);
+        color: var(--text-primary);
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 12px 30px rgba(0,0,0,0.4);
+        transition: transform 120ms ease, box-shadow 120ms ease, background 200ms ease;
+      }
+      .btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, 0 16px 36px rgba(0,0,0,0.5); }
+      .btn:active { transform: translateY(0); }
+      .btn.primary { background: linear-gradient(135deg, #0b1226, #0a1b3a); box-shadow: 0 0 0 1px #00e5ff66 inset, 0 16px 36px #00e5ff22; }
+      .btn.secondary { background: linear-gradient(135deg, #160b26, #2a0a3a); box-shadow: 0 0 0 1px #ff2bd166 inset, 0 16px 36px #ff2bd122; }
+
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .bar {
+        width: min(42vw, 380px);
+        height: 8px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 999px;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-lime));
+        filter: saturate(120%);
+        transition: width 240ms ease;
+      }
+      .counter { color: var(--text-dim); font-weight: 600; }
+
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: repeat(6, 1fr); }
+        .col-6 { grid-column: span 6; }
+        .slide { height: min(82vh, 760px); padding: 18px; border-radius: 18px; }
+        .bar { width: 48vw; }
+        .subtitle { max-width: 100%; }
+      }
+
+      @media (max-height: 640px) and (orientation: landscape) {
+        .slide { height: calc(100vh - 120px); }
+      }
+    </style>
+  </head>
+  <body class="gradient-a">
+    <div class="deck">
+      <main id="slides" class="slides">
+        <!-- Slide 1: Title -->
+        <section class="slide active" data-theme="a">
+          <div class="header">
+            <span class="kicker">Crypto Origins</span>
+          </div>
+          <div class="content grid">
+            <div class="col-12">
+              <h1 class="title">From Bitcoin to Billions</h1>
+              <p class="subtitle">The fascinating origin of Bitcoin, Satoshi Nakamoto’s vision, and how the first blockchain transformed money forever.</p>
+            </div>
+            <div class="col-12 card center">
+              <p class="mega">Simple language. Clear ideas. Neon energy. Let’s begin.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Agenda -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Today’s Journey</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>What we’ll cover</h2>
+              <ul class="big">
+                <li>Money before Bitcoin</li>
+                <li>Why Bitcoin was needed</li>
+                <li>Satoshi Nakamoto’s vision</li>
+                <li>How the blockchain works</li>
+                <li>The first blocks and first users</li>
+                <li>From hobby to billions</li>
+                <li>Lessons for the future</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Money Before Bitcoin -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Context</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Money before Bitcoin</h2>
+              <ul class="big">
+                <li>Banks and governments controlled issuance and payments</li>
+                <li>Online payments needed trusted middlemen</li>
+                <li>Fees, delays, and borders limited access</li>
+                <li>Inflation risk when supply is easy to change</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: The Problem -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">The Problem</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Why a new kind of money?</h2>
+              <ul class="big">
+                <li>Send value online without a central authority</li>
+                <li>Prevent double-spending without a bank</li>
+                <li>Open to anyone with internet</li>
+                <li>Predictable supply, resistant to tampering</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 5: Satoshi Arrives -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">The Spark</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Satoshi Nakamoto appears (2008)</h2>
+              <ul class="big">
+                <li>Anonymous creator posts a whitepaper to a cypherpunk list</li>
+                <li>Title: “Bitcoin: A Peer-to-Peer Electronic Cash System”</li>
+                <li>Goal: A trustless, borderless digital cash</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 6: Whitepaper Summary -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Whitepaper</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>What the whitepaper proposed</h2>
+              <ul class="big">
+                <li>Public ledger that anyone can verify</li>
+                <li>Blocks chained with cryptography</li>
+                <li>Proof-of-Work to secure history</li>
+                <li>Incentives via newly minted coins</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 7: Genesis Block -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Day One</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>The Genesis Block (Jan 3, 2009)</h2>
+              <ul class="big">
+                <li>First block mined by Satoshi</li>
+                <li>Embedded message: “Chancellor on brink of second bailout for banks”</li>
+                <li>A time-stamped statement of purpose</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 8: Early Email List -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Community</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>The first believers</h2>
+              <ul class="big">
+                <li>Cypherpunks and computer scientists</li>
+                <li>Hal Finney runs the earliest nodes</li>
+                <li>Collaborative debugging and testing</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 9: Prior Art -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Before Bitcoin</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Ideas Bitcoin built upon</h2>
+              <ul class="big">
+                <li>Hashcash (anti-spam Proof-of-Work)</li>
+                <li>b-money and Bit Gold (digital cash concepts)</li>
+                <li>Merkle trees and digital signatures</li>
+                <li>Distributed timestamping</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 10: What changed? -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Innovation</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Bitcoin’s key invention</h2>
+              <ul class="big">
+                <li>Combines existing parts into a working system</li>
+                <li>Economic incentives align honest behavior</li>
+                <li>Open participation, no central authority</li>
+                <li>Predictable supply schedule (21 million cap)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 11: How PoW works -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Security</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Proof‑of‑Work, simply</h2>
+              <ul class="big">
+                <li>Miners compete by solving puzzles</li>
+                <li>Winner adds the next block to the chain</li>
+                <li>Rewards: new BTC + fees</li>
+                <li>Attackers must spend massive energy</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 12: Blockchain data structure -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Data Structure</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>The blockchain in one picture</h2>
+              <ul class="big">
+                <li>Each block = transactions + hash of previous block</li>
+                <li>Hashes link blocks into an unbroken chain</li>
+                <li>Changing the past breaks the chain</li>
+                <li>Longest valid chain wins</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 13: Scarcity -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Economics</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Digital scarcity, finally</h2>
+              <ul class="big">
+                <li>New coins only through mining</li>
+                <li>Halvings reduce issuance over time</li>
+                <li>Max supply: 21,000,000 BTC</li>
+                <li>Scarcity + security = value foundation</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 14: First transaction -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Milestones</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>First Bitcoin transaction</h2>
+              <ul class="big">
+                <li>Satoshi -> Hal Finney (January 2009)</li>
+                <li>Proof the system works between people</li>
+                <li>Trust built through running the code</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 15: Pizza Day -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Real-World Use</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Bitcoin Pizza Day (2010)</h2>
+              <ul class="big">
+                <li>10,000 BTC for two pizzas</li>
+                <li>First known purchase of a physical good</li>
+                <li>Value becomes more than a hobby</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 16: Open-source ethos -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Open Source</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Why openness mattered</h2>
+              <ul class="big">
+                <li>Anyone can read, run, and improve the code</li>
+                <li>Transparency builds trust over time</li>
+                <li>Global community of contributors</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 17: Mining evolution -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Mining</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Mining evolves fast</h2>
+              <ul class="big">
+                <li>CPU → GPU → FPGA → ASICs</li>
+                <li>Hashrate climbs; network grows stronger</li>
+                <li>Specialized industry is born</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 18: Price discovery -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Markets</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Price discovery begins</h2>
+              <ul class="big">
+                <li>Small forums to exchanges</li>
+                <li>Wild volatility, growing liquidity</li>
+                <li>Headlines, curiosity, adoption cycles</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 19: Silk Road context -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Controversy</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Early use cases weren’t all clean</h2>
+              <ul class="big">
+                <li>Permissionless means open to all uses</li>
+                <li>Debates on privacy vs oversight</li>
+                <li>Resilience proven through adversity</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 20: Satoshi steps back -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Decentralization</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Satoshi steps away (2010–2011)</h2>
+              <ul class="big">
+                <li>Project continues without the founder</li>
+                <li>Leadership by code, not identity</li>
+                <li>Myth grows; decentralization deepens</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 21: Why it worked -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Design Wins</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Why Bitcoin succeeded</h2>
+              <ul class="big">
+                <li>Clear rules, no rulers</li>
+                <li>Strong incentives for honest work</li>
+                <li>Open, neutral, and global</li>
+                <li>Community belief and persistence</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 22: Limitations -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Tradeoffs</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Known limitations</h2>
+              <ul class="big">
+                <li>Throughput and block size constraints</li>
+                <li>Energy consumption debates</li>
+                <li>UX and key management challenges</li>
+                <li>Regulatory uncertainty</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 23: Second-order effects -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Impact</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>What Bitcoin unlocked</h2>
+              <ul class="big">
+                <li>New asset class and industry</li>
+                <li>Programmable money ideas</li>
+                <li>Open financial rails</li>
+                <li>Inspiration for thousands of projects</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 24: Altcoins emerge -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Beyond Bitcoin</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Altcoins and experiments</h2>
+              <ul class="big">
+                <li>Different tradeoffs (speed, privacy, features)</li>
+                <li>Healthy competition and learning</li>
+                <li>Some fail; lessons remain</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 25: Ethereum mention -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Smart Contracts</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Smart contracts arrive</h2>
+              <ul class="big">
+                <li>Idea: general-purpose programmable blockchain</li>
+                <li>New apps: DeFi, NFTs, DAOs</li>
+                <li>Broader wave builds on Bitcoin’s foundation</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 26: Institutions -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Mainstream</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Institutions join the story</h2>
+              <ul class="big">
+                <li>Custody, ETFs, and on-ramps</li>
+                <li>Macro hedge and digital gold narratives</li>
+                <li>Liquidity deepens, cycles broaden</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 27: Regulation -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Policy</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Regulatory paths</h2>
+              <ul class="big">
+                <li>Different countries, different rules</li>
+                <li>Focus: consumer protection and AML</li>
+                <li>Innovation vs control tension</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 28: Scaling layers -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Scaling</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Layered approach</h2>
+              <ul class="big">
+                <li>On-chain base layer stays secure</li>
+                <li>Layer 2s add speed and lower costs</li>
+                <li>Examples: Lightning and sidechains</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 29: Narrative arcs -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Narratives</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Stories that shaped adoption</h2>
+              <ul class="big">
+                <li>Peer-to-peer cash → digital gold</li>
+                <li>Open finance → Web3 economy</li>
+                <li>Hype cycles → infrastructure deepening</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 30: Risks -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Risks</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Real risks to consider</h2>
+              <ul class="big">
+                <li>Custody and key loss</li>
+                <li>Scams and speculation</li>
+                <li>Protocol bugs and human error</li>
+                <li>Policy shocks and market cycles</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 31: Resilience -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Resilience</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Why it keeps coming back</h2>
+              <ul class="big">
+                <li>Decentralized networks are hard to stop</li>
+                <li>Incentives reward builders and users</li>
+                <li>Open-source compounding progress</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 32: Human angle -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">People</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>The human story</h2>
+              <ul class="big">
+                <li>Freedom to transact</li>
+                <li>Financial access for the underserved</li>
+                <li>New careers and communities formed</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 33: Technical summary -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Summary</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>The core ingredients</h2>
+              <ul class="big">
+                <li>Cryptography + distributed consensus</li>
+                <li>Economic incentives + hard rules</li>
+                <li>Open code + global community</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 34: Why it matters today -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Relevance</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Why this still matters</h2>
+              <ul class="big">
+                <li>Digital-native value exchange</li>
+                <li>Programmable, borderless finance</li>
+                <li>Choice beyond legacy rails</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 35: Myths -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Myths</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Common misunderstandings</h2>
+              <ul class="big">
+                <li>“It’s backed by nothing” → it’s backed by math and incentives</li>
+                <li>“Used only for crime” → like cash, neutral tool</li>
+                <li>“It will be banned” → networks adapt globally</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 36: How to learn safely -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Onboarding</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Learn and experiment safely</h2>
+              <ul class="big">
+                <li>Start small; custody your own keys</li>
+                <li>Use reputable wallets and exchanges</li>
+                <li>Beware of phishing and seed leaks</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 37: Key terms -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Glossary</span></div>
+          <div class="content grid">
+            <div class="col-6 card">
+              <h3>Bitcoin</h3>
+              <p class="big muted">The first decentralized digital money (BTC)</p>
+            </div>
+            <div class="col-6 card">
+              <h3>Blockchain</h3>
+              <p class="big muted">Linked blocks of transactions secured by hashes</p>
+            </div>
+            <div class="col-6 card">
+              <h3>Wallet</h3>
+              <p class="big muted">Holds keys that control your coins</p>
+            </div>
+            <div class="col-6 card">
+              <h3>Mining</h3>
+              <p class="big muted">Proof‑of‑Work to create blocks and secure the chain</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 38: Timeline quick hits -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Timeline</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Quick timeline</h2>
+              <ul class="big">
+                <li>2008: Whitepaper</li>
+                <li>2009: Genesis block; first transaction</li>
+                <li>2010: Pizza Day; Satoshi steps back</li>
+                <li>2013+: Exchanges, cycles, infrastructure</li>
+                <li>2020+: Institutions, global narratives</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 39: Design principles -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Principles</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Principles behind the movement</h2>
+              <ul class="big">
+                <li>Openness</li>
+                <li>Neutrality</li>
+                <li>Verifiability</li>
+                <li>Sovereignty over value</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 40: Satoshi’s vision recap -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Vision</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Satoshi’s vision in one line</h2>
+              <p class="mega">A peer‑to‑peer money system that works without trusting any single party.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 41: Transformation -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Transformation</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>How it transformed money</h2>
+              <ul class="big">
+                <li>From permissioned to permissionless</li>
+                <li>From closed ledgers to public auditability</li>
+                <li>From local to global by default</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 42: From Bitcoin to Billions -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Scale</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>From experiments to a trillion‑dollar wave</h2>
+              <ul class="big">
+                <li>Exchanges, custody, payments, savings</li>
+                <li>New primitives: tokens, NFTs, DAOs</li>
+                <li>Global developer ecosystems</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 43: What remains constant -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Constant</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>The constant core</h2>
+              <ul class="big">
+                <li>Secure, decentralized settlement</li>
+                <li>Transparent, predictable rules</li>
+                <li>User choice and self‑custody</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 44: Lessons -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Lessons</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>Lessons for builders</h2>
+              <ul class="big">
+                <li>Start small, ship, iterate</li>
+                <li>Design incentives carefully</li>
+                <li>Optimize for trustlessness and clarity</li>
+                <li>Communities make protocols durable</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 45: What’s next -->
+        <section class="slide" data-theme="a">
+          <div class="header"><span class="kicker">Future</span></div>
+          <div class="content grid">
+            <div class="col-12">
+              <h2>What’s next?</h2>
+              <ul class="big">
+                <li>Better UX and safer custody</li>
+                <li>Scalability with strong security</li>
+                <li>Integration into everyday life</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 46: Call to action -->
+        <section class="slide" data-theme="b">
+          <div class="header"><span class="kicker">Your Move</span></div>
+          <div class="content grid">
+            <div class="col-12 card center">
+              <h2>Explore, learn, build.</h2>
+              <p class="mega muted">Run a wallet. Read the whitepaper. Teach a friend.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 47: Credits -->
+        <section class="slide" data-theme="c">
+          <div class="header"><span class="kicker">Credits</span></div>
+          <div class="content grid">
+            <div class="col-12 card">
+              <h2>Credits & thanks</h2>
+              <ul class="big">
+                <li>Cypherpunk community and early contributors</li>
+                <li>Researchers in cryptography and distributed systems</li>
+                <li>Builders and educators worldwide</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 48: Closing -->
+        <section class="slide" data-theme="d">
+          <div class="header"><span class="kicker">Closing</span></div>
+          <div class="content grid">
+            <div class="col-12 center">
+              <h2>From Bitcoin to Billions</h2>
+              <p class="mega muted">The story of how a simple idea, strong math, and an open community changed money—forever.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="controls">
+          <button id="prev" class="btn secondary" aria-label="Previous slide">⟵ Previous</button>
+          <button id="next" class="btn primary" aria-label="Next slide">Next ⟶</button>
+        </div>
+        <div class="progress">
+          <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+          <div class="counter"><span id="current">1</span>/<span id="total">48</span></div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function() {
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const total = slides.length;
+        const nextBtn = document.getElementById('next');
+        const prevBtn = document.getElementById('prev');
+        const currentEl = document.getElementById('current');
+        const totalEl = document.getElementById('total');
+        const barFill = document.getElementById('barFill');
+        const body = document.body;
+
+        let index = 0;
+        totalEl.textContent = String(total);
+
+        function themeFor(i) {
+          const cyc = ['gradient-a','gradient-b','gradient-c','gradient-d'];
+          return cyc[i % cyc.length];
+        }
+
+        function updateTheme(i) {
+          body.classList.remove('gradient-a','gradient-b','gradient-c','gradient-d');
+          body.classList.add(themeFor(i));
+        }
+
+        function show(i) {
+          if (i < 0 || i >= total) return;
+          slides.forEach((s, idx) => {
+            s.classList.remove('active','prev');
+            if (idx === i) s.classList.add('active');
+            if (idx === i - 1) s.classList.add('prev');
+          });
+          index = i;
+          currentEl.textContent = String(i + 1);
+          barFill.style.width = ((i + 1) / total * 100).toFixed(2) + '%';
+          updateTheme(i);
+          const themeHint = slides[i].getAttribute('data-theme');
+          if (themeHint) {
+            const map = { a: 'gradient-a', b: 'gradient-b', c: 'gradient-c', d: 'gradient-d' };
+            body.classList.remove('gradient-a','gradient-b','gradient-c','gradient-d');
+            body.classList.add(map[themeHint] || themeFor(i));
+          }
+          history.replaceState(null, '', `#${i+1}`);
+        }
+
+        function next() { if (index < total - 1) show(index + 1); }
+        function prev() { if (index > 0) show(index - 1); }
+
+        nextBtn.addEventListener('click', next);
+        prevBtn.addEventListener('click', prev);
+
+        window.addEventListener('keydown', (e) => {
+          if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); next(); }
+          if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+        });
+
+        // Touch swipe
+        let touchStartX = null;
+        let touchStartY = null;
+        window.addEventListener('touchstart', (e) => {
+          const t = e.changedTouches[0];
+          touchStartX = t.clientX; touchStartY = t.clientY;
+        }, { passive: true });
+        window.addEventListener('touchend', (e) => {
+          const t = e.changedTouches[0];
+          if (touchStartX == null) return;
+          const dx = t.clientX - touchStartX; const dy = t.clientY - touchStartY;
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+          touchStartX = touchStartY = null;
+        }, { passive: true });
+
+        // Deep link via hash (#N)
+        const fromHash = () => {
+          const n = parseInt((location.hash || '').replace('#',''), 10);
+          if (!isNaN(n) && n >= 1 && n <= total) return n - 1;
+          return 0;
+        };
+
+        show(fromHash());
+        window.addEventListener('hashchange', () => show(fromHash()));
+      })();
+    </script>
+  </body>
+  </html>
+
+
